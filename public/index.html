@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Premium Food Ordering Application Dashboard">
+  <title>BiteSync | Premium Food Ordering App</title>
+  
+  <!-- Font Families -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Auth Modals -->
+  <div id="auth-modal" class="modal-overlay hidden">
+    <div class="glass-card auth-card">
+      <div class="auth-header">
+        <h2 id="auth-title">Welcome Back</h2>
+        <p id="auth-subtitle">Log in to order delicious meals</p>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-email"><i class="fa-regular fa-envelope"></i> Email Address</label>
+          <input type="email" id="login-email" required placeholder="Enter your email">
+        </div>
+        <div class="form-group">
+          <label for="login-password"><i class="fa-solid fa-lock"></i> Password</label>
+          <input type="password" id="login-password" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Log In <i class="fa-solid fa-arrow-right-to-bracket"></i></button>
+        <p class="auth-toggle">Don't have an account? <span id="toggle-to-register">Register here</span></p>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="hidden">
+        <div class="form-group">
+          <label for="reg-username"><i class="fa-regular fa-user"></i> Full Name</label>
+          <input type="text" id="reg-username" placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label for="reg-email"><i class="fa-regular fa-envelope"></i> Email Address</label>
+          <input type="email" id="reg-email" placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label for="reg-password"><i class="fa-solid fa-lock"></i> Password</label>
+          <input type="password" id="reg-password" placeholder="••••••••">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reg-phone"><i class="fa-solid fa-phone"></i> Phone</label>
+            <input type="text" id="reg-phone" placeholder="1234567890">
+          </div>
+          <div class="form-group">
+            <label for="reg-answer"><i class="fa-regular fa-circle-question"></i> Secret Answer</label>
+            <input type="text" id="reg-answer" placeholder="Your secret key">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-address"><i class="fa-regular fa-map"></i> Delivery Address</label>
+          <input type="text" id="reg-address" placeholder="123 Street Name, City">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Create Account <i class="fa-solid fa-user-plus"></i></button>
+        <p class="auth-toggle">Already have an account? <span id="toggle-to-login">Login here</span></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- App Shell -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <i class="fa-solid fa-fire-flame-curved logo-icon"></i>
+        <span>BiteSync</span>
+      </div>
+      <nav class="sidebar-menu">
+        <a href="#" id="nav-restaurants" class="menu-item active"><i class="fa-solid fa-utensils"></i> Restaurants</a>
+        <a href="#" id="nav-foods" class="menu-item"><i class="fa-solid fa-bowl-food"></i> Food Menu</a>
+        <a href="#" id="nav-orders" class="menu-item"><i class="fa-solid fa-clock-rotate-left"></i> My Orders</a>
+        <a href="#" id="nav-profile" class="menu-item"><i class="fa-regular fa-user"></i> My Profile</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-badge">
+          <img id="sidebar-user-avatar" src="https://cdn.pixabay.com/photo/2020/07/01/12/58/icon-5359553_640.png" alt="Avatar" class="avatar">
+          <div class="user-info">
+            <h4 id="sidebar-user-name">Guest User</h4>
+            <p id="sidebar-user-role">Customer</p>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-logout hidden"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+        <button id="login-trigger-btn" class="btn btn-primary btn-block"><i class="fa-solid fa-arrow-right-to-bracket"></i> Log In</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-panel">
+      
+      <!-- Top Actionbar -->
+      <header class="topbar">
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="search-input" placeholder="Search delicious cuisines, pizzas, restaurants...">
+        </div>
+        <div class="topbar-actions">
+          <button id="cart-btn" class="cart-trigger">
+            <i class="fa-solid fa-basket-shopping"></i>
+            <span class="cart-badge" id="cart-count">0</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Content Wrapper -->
+      <div class="content-body">
+        
+        <!-- Restaurants Section -->
+        <section id="section-restaurants" class="content-section">
+          <div class="section-header">
+            <div>
+              <h2>Popular Restaurants</h2>
+              <p>Explore hot cuisines and food spots near you</p>
+            </div>
+            <button id="create-restaurant-btn" class="btn btn-secondary hidden"><i class="fa-solid fa-plus"></i> Add Restaurant</button>
+          </div>
+          <div class="grid-container" id="restaurants-grid">
+            <!-- Dynamically populated -->
+          </div>
+        </section>
+
+        <!-- Food Menu Section -->
+        <section id="section-foods" class="content-section hidden">
+          <div class="section-header">
+            <div>
+              <h2>Our Delicious Food Menu</h2>
+              <p>Choose from an elite list of chef-curated pizzas, burgers, and gourmet dishes</p>
+            </div>
+            <button id="create-food-btn" class="btn btn-secondary hidden"><i class="fa-solid fa-plus"></i> Add Food Item</button>
+          </div>
+          <div class="grid-container" id="foods-grid">
+            <!-- Dynamically populated -->
+          </div>
+        </section>
+
+        <!-- Orders Section -->
+        <section id="section-orders" class="content-section hidden">
+          <div class="section-header">
+            <div>
+              <h2>My Order History</h2>
+              <p>Review and track your gourmet food orders</p>
+            </div>
+          </div>
+          <div class="orders-list-container" id="orders-container">
+            <!-- Dynamically populated -->
+          </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="section-profile" class="content-section hidden">
+          <div class="section-header">
+            <div>
+              <h2>User Profile Settings</h2>
+              <p>Update your address, phone numbers, and profile settings</p>
+            </div>
+          </div>
+          <div class="glass-card profile-card">
+            <form id="profile-form">
+              <div class="profile-avatar-row">
+                <img id="profile-img" src="https://cdn.pixabay.com/photo/2020/07/01/12/58/icon-5359553_640.png" alt="Avatar" class="avatar-large">
+                <div>
+                  <h3 id="profile-title-name">User Full Name</h3>
+                  <span class="user-role-tag" id="profile-user-role">Customer</span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="profile-username">User Name</label>
+                  <input type="text" id="profile-username" required>
+                </div>
+                <div class="form-group">
+                  <label for="profile-email">Email Address (Read-only)</label>
+                  <input type="email" id="profile-email" readonly disabled>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="profile-phone">Phone Number</label>
+                  <input type="text" id="profile-phone" required>
+                </div>
+                <div class="form-group">
+                  <label for="profile-address">Delivery Address (JSON supported)</label>
+                  <input type="text" id="profile-address" required placeholder="City, Street, Building">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Update Profile Settings <i class="fa-solid fa-floppy-disk"></i></button>
+            </form>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="modal-overlay hidden">
+    <div class="glass-card cart-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-basket-shopping text-accent"></i> Active Food Cart</h3>
+        <button class="close-btn" id="close-cart-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="cart-items-list" id="cart-items-container">
+        <!-- Cart items populated dynamically -->
+      </div>
+      <div class="cart-footer">
+        <div class="total-row">
+          <span>Total Order Sum:</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+        <button id="checkout-btn" class="btn btn-primary btn-block">Place Order <i class="fa-solid fa-circle-check"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Restaurant Modal -->
+  <div id="create-restaurant-modal" class="modal-overlay hidden">
+    <div class="glass-card form-modal-card">
+      <div class="modal-header">
+        <h3>Add New Restaurant</h3>
+        <button class="close-btn" id="close-rest-modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="create-restaurant-form">
+        <div class="form-group">
+          <label for="new-rest-title">Restaurant Title</label>
+          <input type="text" id="new-rest-title" required placeholder="e.g. Olive Garden">
+        </div>
+        <div class="form-group">
+          <label for="new-rest-img">Cover Image URL</label>
+          <input type="url" id="new-rest-img" placeholder="https://image-url.com">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-rest-time">Time Schedule</label>
+            <input type="text" id="new-rest-time" placeholder="e.g. 9am to 10pm">
+          </div>
+          <div class="form-group">
+            <label for="new-rest-code">Restaurant Code</label>
+            <input type="text" id="new-rest-code" placeholder="1234">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="new-rest-address">Address</label>
+          <input type="text" id="new-rest-address" required placeholder="123 Food Street, Mumbai">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Save Restaurant <i class="fa-solid fa-check"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Food Modal -->
+  <div id="create-food-modal" class="modal-overlay hidden">
+    <div class="glass-card form-modal-card">
+      <div class="modal-header">
+        <h3>Add New Food Item</h3>
+        <button class="close-btn" id="close-food-modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="create-food-form">
+        <div class="form-group">
+          <label for="new-food-title">Food Title</label>
+          <input type="text" id="new-food-title" required placeholder="e.g. Veggie Supreme Pizza">
+        </div>
+        <div class="form-group">
+          <label for="new-food-desc">Description</label>
+          <input type="text" id="new-food-desc" required placeholder="Fresh veggies, mozarella, olive...">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-food-price">Price ($)</label>
+            <input type="number" step="0.01" id="new-food-price" required placeholder="9.99">
+          </div>
+          <div class="form-group">
+            <label for="new-food-restaurant">Restaurant Owner</label>
+            <select id="new-food-restaurant" required>
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="new-food-img">Food Image URL</label>
+          <input type="url" id="new-food-img" placeholder="https://image-url.com">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Save Food Item <i class="fa-solid fa-check"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Application Main JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
